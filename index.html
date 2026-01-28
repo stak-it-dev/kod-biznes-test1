@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Код Бизнеса — Экосистема доверия «Три Холма»</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #08090A;
+      --bg-darker: #000;
+      --accent-blue: #007AFF;
+      --accent-blue-deep: #0056D2;
+      --accent-gold: #FFB800;
+      --accent-mint: #00FFD1;
+      --text-main: #FFFFFF;
+      --text-dim: #94A3B8;
+      --border: rgba(255, 255, 255, 0.10);
+      --glass: rgba(255, 255, 255, 0.03);
+      --shadow: 0 20px 60px rgba(0,0,0,0.55);
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --radius: 16px;
+      --header-h: 80px;
+    }
+
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Inter", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 110px 0; }
+    .section-tight { padding: 90px 0; }
+    .muted { color: var(--text-dim); }
+    .kicker { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+
+    /* Reveal (GSAP will animate, but we keep a CSS fallback) */
+    .reveal { opacity: 0; transform: translateY(16px); transition: 0.9s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      z-index: 2000;
+      background: rgba(8, 9, 10, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--accent-blue); }
+
+    .nav-menu { display: flex; gap: 18px; align-items: center; }
+    .nav-menu a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.62;
+      transition: 0.25s ease;
+      padding: 10px 6px;
+    }
+    .nav-menu a:hover { opacity: 1; color: var(--accent-blue); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 2100;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; transition: 0.25s; }
+    .hamburger.open span:nth-child(1){ transform: translateY(8px) rotate(45deg); }
+    .hamburger.open span:nth-child(2){ opacity: 0; }
+    .hamburger.open span:nth-child(3){ transform: translateY(-8px) rotate(-45deg); }
+
+    .mobile-nav {
+      position: fixed; inset: 0;
+      background: var(--bg-dark);
+      transform: translateX(100%);
+      transition: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .mobile-nav.active { transform: translateX(0); }
+    .mobile-nav ul { display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center; }
+    .mobile-nav a {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    /* Mobile menu close button */
+    .mobile-nav .mobile-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .mobile-nav .mobile-close:hover {
+      border-color: rgba(0,122,255,0.55);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      padding-top: calc(var(--header-h) + 40px);
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    /* фон без "пузырей" */
+    .hero-bg {
+      position: absolute; inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, #050607 0%, #08090A 55%, #050607 100%);
+    }
+
+    /* “Три холма” как мягкий визуал (оставил, но он НЕ пузыри; на мобиле скрывается) */
+    .hills {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(620px, 60vw);
+      height: min(520px, 55vw);
+      z-index: -1;
+      filter: blur(0.2px);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .hill {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(0,122,255,0.22), rgba(255,255,255,0.02) 55%, transparent 70%);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 0 80px rgba(0,122,255,0.08);
+      backdrop-filter: blur(6px);
+    }
+    .hill.one { width: 56%; height: 56%; left: 0; bottom: 0; }
+    .hill.two { width: 62%; height: 62%; left: 18%; bottom: 10%; background: radial-gradient(circle at 30% 30%, rgba(255,184,0,0.18), rgba(255,255,255,0.02) 55%, transparent 70%); box-shadow: 0 0 90px rgba(255,184,0,0.07); }
+    .hill.three { width: 68%; height: 68%; left: 36%; bottom: 0; background: radial-gradient(circle at 30% 30%, rgba(0,255,209,0.14), rgba(255,255,255,0.02) 55%, transparent 70%); box-shadow: 0 0 90px rgba(0,255,209,0.06); }
+
+    .hero h1 {
+      font-size: clamp(40px, 5.8vw, 78px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      max-width: 980px;
+    }
+    .hero p {
+      margin-top: 22px;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-dim);
+      max-width: 920px;
+    }
+
+    /* Hero — карточки "Три холма" (адаптив) */
+    .hills-points {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 980px;
+    }
+    .hill-point {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 16px;
+      transition: var(--transition);
+    }
+    .hill-point:hover {
+      border-color: rgba(0,122,255,0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.35);
+    }
+    .hill-point .hp-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 900;
+      color: rgba(255,255,255,0.75);
+    }
+    .hill-point .hp-kicker i { color: rgba(0,122,255,0.95); }
+    .hill-point p {
+      margin-top: 10px;
+      font-size: 13px;
+      color: rgba(148,163,184,0.95);
+    }
+
+    /* Typography headings */
+    h2 {
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--text-dim);
+      max-width: 860px;
+    }
+
+    /* Grid cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 46px; }
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 42px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      min-width: 0;
+    }
+    .card:hover { border-color: rgba(0,122,255,0.65); transform: translateY(-8px); box-shadow: var(--shadow); }
+    .card .icon { font-size: 30px; color: var(--accent-blue); margin-bottom: 22px; }
+    .card h3 { font-size: 20px; margin-bottom: 12px; font-weight: 800; letter-spacing: -0.02em; }
+    .card p { font-size: 14px; color: var(--text-dim); }
+    .card .links { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .link {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      opacity: 0.9;
+      transition: 0.25s;
+      min-width: 0;
+    }
+    .link:hover { color: var(--accent-blue); opacity: 1; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 28px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-blue { background: linear-gradient(180deg, var(--accent-blue), var(--accent-blue-deep)); color: #fff; box-shadow: 0 0 40px rgba(0,122,255,0.18); }
+    .btn-gold { background: rgba(255,184,0,0.06); border-color: rgba(255,184,0,0.55); color: var(--accent-gold); }
+    .btn-mint { background: rgba(0,255,209,0.04); border-color: rgba(0,255,209,0.55); color: var(--accent-mint); }
+
+    /* “Три Холма” section layout */
+    .center { text-align: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      color: rgba(255,255,255,0.80);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Issuers section split */
+    .split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      margin-top: 34px;
+      align-items: start;
+    }
+    .panel {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 38px;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      min-width: 0;
+    }
+    .panel h3 { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .panel p { color: var(--text-dim); font-size: 14px; }
+
+    .criteria {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .criteria li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      min-width: 0;
+    }
+    .criteria i { color: rgba(0,122,255,0.9); margin-top: 3px; }
+
+    .consent {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(148,163,184,0.9);
+    }
+    .consent a { color: rgba(148,163,184,1); border-bottom: 1px dashed rgba(148,163,184,0.55); }
+    .consent a:hover { color: var(--accent-blue); border-color: rgba(0,122,255,0.55); }
+
+    /* Roadmap */
+    .roadmap-wrap {
+      position: relative;
+      margin-top: 50px;
+      padding: 26px 0 0;
+      border-top: 1px solid var(--border);
+    }
+    .road-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .road-head .hint { font-size: 12px; color: rgba(255,255,255,0.55); }
+
+    .road-line {
+      position: relative;
+      margin-top: 26px;
+      height: 2px;
+      background: rgba(255,255,255,0.10);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .road-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(0,122,255,1), rgba(0,255,209,0.75));
+      box-shadow: 0 0 30px rgba(0,122,255,0.25);
+    }
+    .road-character {
+      position: absolute;
+      top: -22px;
+      left: 0%;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.65);
+      border: 2px solid rgba(0,122,255,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(-50%);
+      box-shadow: 0 0 40px rgba(0,122,255,0.18);
+    }
+    .road-character i { color: rgba(255,255,255,0.92); }
+
+    .road-steps {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      position: relative;
+    }
+    .step {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-height: 170px;
+      position: relative;
+      opacity: 0.55;
+      transition: var(--transition);
+      cursor: default;
+      min-width: 0;
+    }
+    .step.active {
+      opacity: 1;
+      border-color: rgba(0,122,255,0.55);
+      box-shadow: 0 0 55px rgba(0,122,255,0.10);
+      transform: translateY(-4px);
+    }
+    .step .badge {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+      opacity: 0.9;
+    }
+    .step .badge i { color: rgba(0,122,255,0.95); }
+    .step h4 { margin-top: 10px; font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+    .step p { margin-top: 10px; font-size: 13px; color: rgba(148,163,184,0.95); }
+
+    /* Tooltip */
+    .tooltip {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.55);
+      color: rgba(255,255,255,0.85);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: var(--transition);
+    }
+    .step:hover .tooltip { opacity: 1; transform: translateY(0); }
+
+    .tooltip ul { margin-top: 8px; display: grid; gap: 6px; }
+    .tooltip li { color: rgba(148,163,184,0.95); }
+    .tooltip .small { color: rgba(255,255,255,0.72); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 10px; }
+
+    /* FRP */
+    .frp-box {
+      background: var(--bg-darker);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .frp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .frp-stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+    }
+    .frp-stat h4 { font-size: 30px; color: rgba(0,122,255,0.95); margin-bottom: 6px; letter-spacing: -0.02em; }
+    .frp-stat p { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(148,163,184,0.95); }
+
+    /* Sliders */
+    .swiper { width: 100%; }
+    /* фиксы чтобы карточки не "проваливались" */
+    .swiper-wrapper { align-items: stretch; }
+    .swiper-slide { height: auto; display: flex; }
+    .slide-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: var(--transition);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .slide-card:hover { border-color: rgba(0,122,255,0.5); transform: translateY(-6px); box-shadow: var(--shadow); }
+
+    .expert {
+      text-align: center;
+      padding: 36px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .avatar {
+      width: 76px; height: 76px; border-radius: 999px;
+      margin: 0 auto 16px;
+      border: 1px solid rgba(0,122,255,0.55);
+      background: rgba(0,122,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: rgba(0,122,255,0.95);
+      user-select: none;
+      flex: 0 0 auto;
+    }
+    .expert h4 { font-size: 16px; font-weight: 900; }
+    .expert p { margin-top: 6px; font-size: 13px; color: rgba(148,163,184,0.95); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-darker);
+      padding: 80px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .footer-logo { font-size: 20px; font-weight: 900; letter-spacing: 0.06em; display: inline-flex; gap: 10px; align-items: center; }
+    .footer-logo span { color: var(--accent-blue); }
+    .footer-links a {
+      display: block;
+      color: rgba(148,163,184,0.95);
+      margin-bottom: 12px;
+      font-size: 14px;
+      transition: 0.25s;
+    }
+    .footer-links a:hover { color: var(--accent-blue); }
+
+    /* Anchors offset (so header doesn’t overlap) */
+    section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav-menu { display: none; }
+      .hamburger { display: flex; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; }
+      .frp-box { grid-template-columns: 1fr; padding: 42px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hills { display: none; }
+      .hills-points { grid-template-columns: 1fr; }
+    }
+
+    /* Roadmap mobile: vertical */
+    @media (max-width: 900px) {
+      .road-line, .road-character { display: none; }
+      .road-steps {
+        grid-template-columns: 1fr;
+        border-left: 1px solid rgba(255,255,255,0.10);
+        padding-left: 18px;
+        gap: 14px;
+      }
+      .step { opacity: 1; transform: none !important; }
+      .step::before {
+        content: "";
+        position: absolute;
+        left: -27px;
+        top: 22px;
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        border: 2px solid rgba(0,122,255,0.65);
+        background: rgba(0,122,255,0.10);
+      }
+      .step.active::before { background: rgba(0,122,255,0.95); }
+      .tooltip { position: static; opacity: 1; transform: none; pointer-events: auto; margin-top: 12px; }
+    }
+
+    /* Extra mobile polish */
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .section { padding: 78px 0; }
+      .section-tight { padding: 64px 0; }
+
+      .hero h1 { line-height: 1.06; }
+      .hero p { font-size: 15px; }
+
+      .card { padding: 26px; }
+      .panel { padding: 26px; }
+      .frp-box { padding: 28px; }
+
+      .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+      .road-head .hint { display: none; }
+      .footer-grid { gap: 24px; }
+      footer { padding: 56px 0 28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">КОД <span>БИЗНЕСА</span></a>
+
+      <div class="nav-menu" aria-label="Основное меню">
+        <a href="#home">Главная</a>
+        <a href="#about">О нас</a>
+        <a href="#ecosystem">Экосистема</a>
+        <a href="#emitents">Эмитентам</a>
+        <a href="#investors">Инвесторам</a>
+        <a href="#partners">Партнёрам</a>
+        <a href="#frp">ФРП</a>
+        <a href="#team">Эксперты</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+  <button class="mobile-close" id="mobile-close" aria-label="Закрыть меню">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+
+  <ul>
+    <li><a href="#home">Главная</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#ecosystem">Экосистема</a></li>
+    <li><a href="#emitents">Эмитентам</a></li>
+    <li><a href="#investors">Инвесторам</a></li>
+    <li><a href="#partners">Партнёрам</a></li>
+    <li><a href="#frp">ФРП</a></li>
+    <li><a href="#team">Эксперты</a></li>
+    <li><a href="#cases">Кейсы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <!-- 1) Hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+
+    <div class="hills" aria-hidden="true">
+      <div class="hill one"></div>
+      <div class="hill two"></div>
+      <div class="hill three"></div>
+    </div>
+
+    <div class="container">
+      <div class="kicker reveal">Группа компаний</div>
+      <h1 class="reveal">Группа компаний «Код Бизнеса» — экосистема доверия.</h1>
+      <p class="reveal">
+        Мы строим цифровую экономику, основанную на прозрачности, стандартах и интеллекте.
+        Группа компаний «Код Бизнеса» — это технологическая и финансовая экосистема доверия,
+        объединяющая бизнес, инвестиции и партнёров в единую систему.
+        Чтобы выстроить устойчивую инфраструктуру нового типа, мы разработали трёхуровневую модель развития — экосистему «Три Холма».
+      </p>
+
+      <!-- Адаптированный блок "Три холма" -->
+      <div class="hills-points reveal">
+        <div class="hill-point">
+          <div class="hp-kicker"><i class="fa-solid fa-mountain"></i> Первый холм</div>
+          <p>Эмитенты / заёмщики: сопровождение от идеи и аудита до привлечения инвестиций и выпуска ЦФА.</p>
+        </div>
+
+        <div class="hill-point">
+          <div class="hp-kicker"><i class="fa-solid fa-shield-halved"></i> Второй холм</div>
+          <p>Инвесторы: прозрачное пространство инвестиций в проверенные, законные и эффективные проекты.</p>
+        </div>
+
+        <div class="hill-point">
+          <div class="hp-kicker"><i class="fa-solid fa-people-group"></i> Третий холм</div>
+          <p>Партнёры / агенты: развитие агентской сети и масштабирование экосистемы с единомышленниками.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) О нас -->
+  <section class="section container" id="about">
+    <div class="pill reveal"><i class="fa-solid fa-circle-nodes"></i> Архитектура доверия</div>
+    <h2 class="reveal" style="margin-top:16px;">Системность вместо хаоса</h2>
+    <p class="lead reveal">
+      Экосистема «Три Холма» — это новое измерение взаимодействия эмитентов / заёмщиков, инвесторов и партнёров,
+      где каждая сторона получает ценность, безопасность и развитие. Мы не гонимся за количеством проектов — мы создаём стандарты доверия.
+    </p>
+  </section>
+
+  <!-- 3) Принципы -->
+  <section class="section container" id="principles">
+    <h2 class="reveal">Принципы, на которых строится экосистема доверия</h2>
+    <p class="lead reveal">Мы не гонимся за количеством проектов — мы создаём стандарты доверия. Каждое направление «Три Холма» опирается на три базовых принципа.</p>
+
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="icon"><i class="fas fa-balance-scale"></i></div>
+        <h3>Законность</h3>
+        <p>Действуем строго в правовом поле РФ. Юридическая прозрачность — основа нашей репутации и гарантия безопасности для участников.</p>
+        <div class="links">
+          <a class="link" href="https://www.consultant.ru/document/cons_doc_LAW_330652/" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> 259-ФЗ (Инвестплатформы)
+          </a>
+          <a class="link" href="https://www.consultant.ru/document/cons_doc_LAW_358753/" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> 259-ФЗ (ЦФА)
+          </a>
+          <a class="link" href="https://www.consultant.ru/document/cons_doc_LAW_61801/" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> 152-ФЗ (Персональные данные)
+          </a>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Стандартизация</h3>
+        <p>Единые подходы и инвестиционный аудит: от бизнес-модели до цифровой архитектуры. Это не просто фильтр — это система качества, на которую можно опереться.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon"><i class="fas fa-handshake"></i></div>
+        <h3>Доверие</h3>
+        <p>Доверие — результат прозрачных процессов. Мы сопровождаем проекты на каждом этапе, чтобы участники видели всю цепочку действий и решений.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) Экосистема -->
+  <section class="section container" id="ecosystem">
+    <div class="center">
+      <div class="pill reveal"><i class="fa-solid fa-mountain"></i> Экосистема</div>
+      <h2 class="reveal" style="margin-top:16px;">«Три Холма» — направления экосистемы</h2>
+      <p class="lead reveal" style="margin: 0 auto; max-width: 900px;">
+        Три стратегических направления отражают фокус и философию группы компаний: эмитенты / заёмщики, инвесторы, партнёры / агенты.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal">
+        <h3>1) Эмитентам</h3>
+        <p>Сопровождение бизнеса от инвестиционного аудита до поступления средств на расчётный счёт через выпуск ЦФА.</p>
+        <div style="margin-top:auto; padding-top:18px;">
+          <a class="btn btn-blue" href="#emitents"><i class="fa-solid fa-arrow-right"></i> Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>2) Инвесторам</h3>
+        <p>Доступ к проверенным проектам реальной экономики. Права защищены законом и фиксируются в реестре оператора.</p>
+        <div style="margin-top:auto; padding-top:18px;">
+          <a class="btn btn-gold" href="#investors"><i class="fa-solid fa-lock"></i> Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3) Партнёрам</h3>
+        <p>Комиссионная модель и готовая инфраструктура. Монетизируйте экспертизу, привлекая качественных эмитентов и инвесторов.</p>
+        <div style="margin-top:auto; padding-top:18px;">
+          <a class="btn btn-mint" href="#partners"><i class="fa-solid fa-user-group"></i> Подробнее</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) Эмитентам + Roadmap -->
+  <section class="section container" id="emitents">
+    <div class="pill reveal"><i class="fa-solid fa-building"></i> Эмитентам</div>
+    <h2 class="reveal" style="margin-top:16px;">Привлеките инвестиции для роста без потери контроля</h2>
+    <p class="lead reveal">
+      Работаем по принципу «одного окна»: от инвестиционного аудита до поступления средств на расчётный счёт вашей компании.
+      Привлечение через ЦФА — это не кредит и не продажа доли: можно привлекать под будущую выручку или продукцию.
+    </p>
+
+    <div class="split">
+      <div class="panel reveal">
+        <h3>Какое решение вы получаете</h3>
+        <p>
+          Нужны средства от 50 млн ₽ на развитие производства, строительство или масштабирование бизнеса?
+          Банки тянут время, а инвесторы требуют долю? Мы упаковываем проект, разрабатываем токеномику,
+          юридический пакет и сопровождаем выпуск и размещение ЦФА.
+        </p>
+
+        <ul class="criteria">
+          <li><i class="fa-solid fa-check"></i> Привлечение через ЦФА: классические / гибридные / утилитарные модели.</li>
+          <li><i class="fa-solid fa-check"></i> Полное сопровождение «под ключ» до поступления средств на счёт.</li>
+          <li><i class="fa-solid fa-check"></i> Вы сохраняете 100% контроля над бизнесом.</li>
+        </ul>
+
+        <div style="margin-top: 22px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-blue" href="https://forms.yandex.ru" target="_blank" rel="noopener">
+            <i class="fa-solid fa-magnifying-glass"></i> Заполнить форму для инвестиционного аудита
+          </a>
+        </div>
+
+        <div class="consent">
+          Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных.
+          <a href="#" target="_blank" rel="noopener">Политика конфиденциальности</a>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <h3>Минимальные критерии участия</h3>
+        <ul class="criteria">
+          <li><i class="fa-solid fa-circle-check"></i> Годовой оборот от 100 млн ₽</li>
+          <li><i class="fa-solid fa-circle-check"></i> Компания на рынке более 1 года</li>
+          <li><i class="fa-solid fa-circle-check"></i> Запрос на привлечение от 50 млн ₽</li>
+        </ul>
+
+        <div style="margin-top: 18px; border-top: 1px solid var(--border); padding-top: 16px;">
+          <p class="muted" style="font-size: 13px;">
+            Время — критично: мы начинаем с скоринга и диагностики, затем выстраиваем путь до выпуска и размещения.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roadmap -->
+    <div class="roadmap-wrap reveal" id="roadmap">
+      <div class="road-head">
+        <h3 style="font-size: 22px; font-weight: 900; letter-spacing: -0.02em;">Путь эмитента</h3>
+        <div class="hint">Наведи на этап — увидишь детали. На десктопе движение синхронизировано со скроллом.</div>
+      </div>
+
+      <div class="road-line" aria-hidden="true">
+        <div class="road-fill" id="road-fill"></div>
+        <div class="road-character" id="road-char" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
+      </div>
+
+      <div class="road-steps" id="road-steps">
+        <div class="step" data-step="1">
+          <div class="badge"><i class="fa-solid fa-magnifying-glass-chart"></i> Этап 1</div>
+          <h4>ЦФА-аудит и скоринг проекта</h4>
+          <p>Первичная диагностика компании и инвестиционный аудит. <b>Срок: 3 рабочих дня.</b></p>
+          <div class="tooltip">
+            <div class="small">Чек-лист при наведении</div>
+            <ul>
+              <li>— чем занимается компания</li>
+              <li>— цель привлечения средств</li>
+              <li>— сумма (мин/макс)</li>
+              <li>— залоги/гаранты</li>
+              <li>— когда нужны средства</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step" data-step="2">
+          <div class="badge"><i class="fa-solid fa-folder-open"></i> Этап 2</div>
+          <h4>Подготовка бизнеса к выпуску ЦФА</h4>
+          <p>Токеномика, бизнес-план, финмодель, юридический пакет. <b>Срок: 1,5–3 месяца.</b></p>
+          <div class="tooltip">
+            <div class="small">Условия</div>
+            <ul>
+              <li>— Стоимость: <b>500 000 ₽</b> (фикс)</li>
+              <li>— Гарантия: если инвестиции не привлечены — возврат по договору</li>
+              <li>— Бейдж: «гарантия возврата»</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step" data-step="3">
+          <div class="badge"><i class="fa-solid fa-coins"></i> Этап 3</div>
+          <h4>Выпуск ЦФА</h4>
+          <p>Разработка и регистрация токенов через аккредитованных операторов (ОИС). Полное сопровождение.</p>
+          <div class="tooltip">
+            <div class="small">Справка</div>
+            <ul>
+              <li>— При клике можно вести на объяснение «Что такое ОИС?»</li>
+              <li>— Ссылка: consultant.ru (раздел закона о ЦФА)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step" data-step="4">
+          <div class="badge"><i class="fa-solid fa-arrow-trend-up"></i> Этап 4</div>
+          <h4>Привлечение инвестиций</h4>
+          <p>Инвесторы 50 млн ₽ – 1,5 млрд ₽ + маркетинговая поддержка. <b>Комиссия: 10%.</b></p>
+          <div class="tooltip">
+            <div class="small">Результат</div>
+            <ul>
+              <li>— Средства поступают на расчётный счёт эмитента</li>
+              <li>— Юридическая и финансовая прозрачность</li>
+              <li>— После финиша появляется CTA</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 26px; display:flex; justify-content:center;">
+        <a class="btn btn-blue" href="https://forms.yandex.ru" target="_blank" rel="noopener">
+          <i class="fa-solid fa-file-signature"></i> Заполнить форму для инвестиционного аудита
+        </a>
+      </div>
+      <div class="consent" style="text-align:center;">
+        Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных.
+        <a href="#" target="_blank" rel="noopener">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) Инвесторам -->
+  <section class="section container" id="investors">
+    <div class="pill reveal"><i class="fa-solid fa-shield"></i> Инвесторам</div>
+    <h2 class="reveal" style="margin-top:16px;">Закрытый клуб инвесторов и доступ к проверенным проектам</h2>
+    <p class="lead reveal">
+      Каждый проект проходит юридическую, финансовую и цифровую проверку.
+      ЦФА — регулируемый инструмент, права защищены законом и фиксируются в реестре оператора.
+      Ранний доступ к эмиссиям, отчёты, эфиры с эмитентами и аналитика.
+    </p>
+    <div class="reveal" style="margin-top: 22px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a class="btn btn-gold" href="https://forms.yandex.ru" target="_blank" rel="noopener">
+        <i class="fa-solid fa-lock"></i> Вступить в закрытый чат инвесторов
+      </a>
+    </div>
+    <div class="consent">
+      Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных.
+      <a href="#" target="_blank" rel="noopener">Политика конфиденциальности</a>
+    </div>
+  </section>
+
+  <!-- 7) Партнёрам -->
+  <section class="section container" id="partners">
+    <div class="pill reveal"><i class="fa-solid fa-people-group"></i> Партнёрам</div>
+    <h2 class="reveal" style="margin-top:16px;">Станьте партнёром и монетизируйте свою экспертизу</h2>
+    <p class="lead reveal">
+      Вы — юрист, финансовый консультант, специалист по развитию бизнеса или хорошо разбираетесь в нише?
+      Мы даём готовый продукт и инфраструктуру: аудит, упаковка, согласование, выпуск и размещение.
+      Вы получаете комиссию за качественных эмитентов или инвесторов и доступ к экспертному сообществу.
+    </p>
+    <div class="reveal" style="margin-top: 22px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a class="btn btn-mint" href="https://forms.yandex.ru" target="_blank" rel="noopener">
+        <i class="fa-solid fa-user-tie"></i> Стать агентом / партнёром
+      </a>
+    </div>
+    <div class="consent">
+      Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных.
+      <a href="#" target="_blank" rel="noopener">Политика конфиденциальности</a>
+    </div>
+  </section>
+
+  <!-- 8) ФРП -->
+  <section class="section container" id="frp">
+    <div class="frp-box reveal">
+      <div>
+        <div class="pill"><i class="fa-solid fa-landmark"></i> Целевые кредиты</div>
+        <h2 style="margin-top:16px;">Кредиты ФРП под 5% на 5 лет</h2>
+        <p class="muted" style="margin-top: 14px;">
+          Льготное финансирование промышленности: оборудование, модернизация, НИОКР, импортозамещение.
+          Доступно только для резидентов РФ. Сопровождаем заёмщиков на всех этапах.
+        </p>
+        <ul class="criteria" style="margin-top: 16px;">
+          <li><i class="fa-solid fa-check"></i> Бизнес от 1 года в РФ</li>
+          <li><i class="fa-solid fa-check"></i> Минимальная сумма от 150 млн ₽</li>
+          <li><i class="fa-solid fa-check"></i> Оборот от 300 млн ₽ в год</li>
+          <li><i class="fa-solid fa-check"></i> Промышленность и производство, возможны гаранты/залоги</li>
+        </ul>
+
+        <a class="btn btn-blue" href="https://forms.yandex.ru" target="_blank" rel="noopener" style="margin-top: 22px;">
+          <i class="fa-solid fa-paper-plane"></i> Оставить заявку на целевой кредит
+        </a>
+
+        <div class="consent">
+          Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных.
+          <a href="#" target="_blank" rel="noopener">Политика конфиденциальности</a>
+        </div>
+      </div>
+
+      <div class="frp-grid">
+        <div class="frp-stat"><h4>5%</h4><p>Ставка</p></div>
+        <div class="frp-stat"><h4>5 лет</h4><p>Срок до</p></div>
+        <div class="frp-stat"><h4>150 млн</h4><p>Сумма от</p></div>
+        <div class="frp-stat"><h4>5 млрд</h4><p>Макс. лимит</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9) Команда -->
+  <section class="section container" id="team">
+    <div class="center">
+      <div class="pill reveal"><i class="fa-solid fa-users"></i> Наша команда</div>
+      <h2 class="reveal" style="margin-top:16px;">Наши эксперты</h2>
+      <p class="lead reveal" style="margin: 0 auto; max-width: 860px;">
+        Здесь можно заменить аватары на фото. Сейчас — нейтральные инициалы.
+      </p>
+    </div>
+
+    <div class="swiper team-slider reveal" style="margin-top: 40px;">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="slide-card expert">
+            <div class="avatar">АН</div>
+            <h4>Алексей Некрасов</h4>
+            <p>Управляющий партнёр</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="slide-card expert">
+            <div class="avatar">ДП</div>
+            <h4>Дмитрий Петров</h4>
+            <p>Инвест-аудит</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="slide-card expert">
+            <div class="avatar">МС</div>
+            <h4>Мария Светлова</h4>
+            <p>Юрист по ЦФА</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="slide-card expert">
+            <div class="avatar">ИК</div>
+            <h4>Иван Колычев</h4>
+            <p>IT-директор</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10) Кейсы -->
+  <section class="section container" id="cases">
+    <div class="center">
+      <div class="pill reveal"><i class="fa-solid fa-briefcase"></i> Портфолио</div>
+      <h2 class="reveal" style="margin-top:16px;">Наши реализованные кейсы</h2>
+      <p class="lead reveal" style="margin: 0 auto; max-width: 860px;">
+        Заполните карточки фактическими кейсами (название, результат, цифры). Сейчас — шаблон.
+      </p>
+    </div>
+
+    <div class="swiper cases-slider reveal" style="margin-top: 40px;">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="slide-card">
+            <div class="kicker">Кейс 01</div>
+            <h3 style="margin-top:10px;">Инвест-упаковка промышленного проекта</h3>
+            <p class="muted" style="margin-top:10px;">Скоринг, финансовая модель, юр.структура, подготовка к выпуску ЦФА.</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="slide-card">
+            <div class="kicker">Кейс 02</div>
+            <h3 style="margin-top:10px;">Подготовка к размещению цифровых прав</h3>
+            <p class="muted" style="margin-top:10px;">Токеномика, документация, взаимодействие с оператором, аудит цепочки.</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="slide-card">
+            <div class="kicker">Кейс 03</div>
+            <h3 style="margin-top:10px;">Витрина инвест-проектов для клуба</h3>
+            <p class="muted" style="margin-top:10px;">Стандарты отбора, отчётность, прозрачные правила доступа и публикации.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contacts">
+  <div class="container footer-grid">
+    <div>
+      <a class="footer-logo" href="#home">КОД <span>БИЗНЕСА</span></a>
+      <p class="muted" style="font-size: 13px; margin-top: 14px;">
+        Группа компаний «Код Бизнеса» — экосистема доверия и стандартизации цифровых инвестиций.
+      </p>
+      <p class="muted" style="font-size: 13px; margin-top: 14px;">
+        АО «КОД БИЗНЕСА»<br>
+        ОГРН: 1257700453053 | ИНН: 9715517354 | КПП: 771501001
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#" target="_blank" rel="noopener">Telegram-каналы экосистемы</a>
+      <a href="#" target="_blank" rel="noopener">Telegram-бот экосистемы</a>
+      <a href="#" target="_blank" rel="noopener">Политика конфиденциальности</a>
+    </div>
+
+    <div style="text-align: right;">
+      <p class="muted" style="font-size: 13px;">© 2026 Все права защищены</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+  // --------- Mobile menu ----------
+  const hamburger = document.getElementById("hamburger");
+  const mobileNav = document.getElementById("mobile-nav");
+  const mobileClose = document.getElementById("mobile-close");
+
+  const setMenuState = (open) => {
+    hamburger.classList.toggle("open", open);
+    mobileNav.classList.toggle("active", open);
+    hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+    mobileNav.setAttribute("aria-hidden", open ? "false" : "true");
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+
+  hamburger.addEventListener("click", () => setMenuState(!mobileNav.classList.contains("active")));
+  mobileClose?.addEventListener("click", () => setMenuState(false));
+
+  // close on click outside links (фон)
+  mobileNav.addEventListener("click", (e) => {
+    if (e.target === mobileNav) setMenuState(false);
+  });
+
+  mobileNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenuState(false)));
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenuState(false); });
+
+  // --------- Smooth anchor scroll (без зависимостей) ----------
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function(e) {
+      const href = this.getAttribute("href");
+      if (!href || href === "#") return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const y = target.getBoundingClientRect().top + window.pageYOffset - (80 + 14);
+      window.scrollTo({ top: y, behavior: "smooth" });
+    });
+  });
+
+  // --------- Reveal animations (GSAP + fallback) ----------
+  const revealEls = document.querySelectorAll(".reveal");
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    revealEls.forEach((el) => {
+      gsap.to(el, {
+        scrollTrigger: { trigger: el, start: "top 90%" },
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "expo.out",
+        onStart: () => el.classList.add("is-visible")
+      });
+    });
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("is-visible");
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  // --------- Roadmap progress synced to scroll (desktop) ----------
+  const roadWrap = document.getElementById("roadmap");
+  const roadFill = document.getElementById("road-fill");
+  const roadChar = document.getElementById("road-char");
+  const steps = Array.from(document.querySelectorAll(".step"));
+
+  const setActiveStep = (progress) => {
+    const p = Math.max(0, Math.min(1, progress));
+    const percent = p * 100;
+
+    if (roadFill) roadFill.style.width = percent + "%";
+    if (roadChar) roadChar.style.left = percent + "%";
+
+    const s1 = percent >= 0;
+    const s2 = percent >= 28;
+    const s3 = percent >= 56;
+    const s4 = percent >= 84;
+
+    steps.forEach((s) => s.classList.remove("active"));
+    if (s1) steps[0]?.classList.add("active");
+    if (s2) steps[1]?.classList.add("active");
+    if (s3) steps[2]?.classList.add("active");
+    if (s4) steps[3]?.classList.add("active");
+  };
+
+  const oisLink = "https://www.consultant.ru/document/cons_doc_LAW_358753/68ed8205fe5bc539231f8cfb9bb3107b88726aab/";
+  steps[2]?.addEventListener("click", () => window.open(oisLink, "_blank", "noopener"));
+
+  if (window.gsap && window.ScrollTrigger && roadWrap && roadFill && roadChar && window.matchMedia("(min-width: 901px)").matches) {
+    ScrollTrigger.create({
+      trigger: roadWrap,
+      start: "top center",
+      end: "bottom center",
+      scrub: true,
+      onUpdate: (self) => setActiveStep(self.progress)
+    });
+  } else {
+    setActiveStep(0.12);
+  }
+
+  // --------- Swipers ----------
+  new Swiper(".team-slider", {
+    slidesPerView: 1,
+    spaceBetween: 18,
+    breakpoints: {
+      720: { slidesPerView: 2 },
+      1024: { slidesPerView: 4 }
+    }
+  });
+
+  new Swiper(".cases-slider", {
+    slidesPerView: 1,
+    spaceBetween: 18,
+    breakpoints: {
+      720: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 }
+    }
+  });
+</script>
+</body>
+</html>
